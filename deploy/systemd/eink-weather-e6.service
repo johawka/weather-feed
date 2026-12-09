@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the 3.6-inch Spectra 6 weather display
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/weather-feed
+ExecStart=%h/weather-feed/.venv/bin/python -u %h/weather-feed/dashboard.py --display
+TimeoutStartSec=240
+KillSignal=SIGINT
+TimeoutStopSec=15

@@ -1,0 +1,46 @@
+.venv/
+__pycache__/
+*.py[cod]
+/dashboard.png
+/test_display.png
+/demo.png
+*.log
+.DS_Store
+
+# Local credentials and environment overrides
+.env
+.env.*
+.envrc
+.netrc
+.secrets/
+*.key
+*.pem
+
+# Local coding-agent guidance and workspace files
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.cursorrules
+.aider*
+.agents/
+.codex/
+.claude/
+.gemini/
+.cursor/
+.github/copilot-instructions.md
+.github/instructions/
+acxc
+.acxc
+
+# Generated weather frames, local config, feed caches, and panel state
+/weather-*.png
+/weather_config.local.json
+/.weather*-cache.json*
+/.weather*-cache.location.json
+/.air-quality-cache.json*
+/.e6-panel-state.*
+.weather-write-*/
+
+/weather-dashboard.json

@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh the Spectra 6 weather display every five minutes
+
+[Timer]
+OnActiveSec=5min
+OnUnitInactiveSec=5min
+AccuracySec=1s
+Unit=eink-weather-e6.service
+
+[Install]
+WantedBy=timers.target

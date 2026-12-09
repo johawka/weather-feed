@@ -1,0 +1,18 @@
+{
+  "location": "Dallas, TX",
+  "latitude": 32.7767,
+  "longitude": -96.797,
+  "zip_code": null,
+  "timezone": "America/Chicago",
+  "temperature_unit": "fahrenheit",
+  "theme": "light",
+  "chart_colors": {},
+  "rotation": 180,
+  "charts": [
+    "temperature",
+    "wind",
+    "aqi",
+    "rain",
+    "humidity"
+  ]
+}
