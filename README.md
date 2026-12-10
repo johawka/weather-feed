@@ -8,6 +8,22 @@ Rendered at the panel’s native 600 × 400 resolution using public Dallas, TX w
 
 Forecast and air-quality data are adapted into charts from Open-Meteo and the Copernicus Atmosphere Monitoring Service (CAMS). [Open-Meteo](https://open-meteo.com/) · [CAMS](https://atmosphere.copernicus.eu/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+## Run the live dashboard in a browser
+
+Use Python 3.11 or newer. From the repo root, install the dependency and start the local server.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m weather_tracker.web
+```
+
+Open [localhost:8000](http://localhost:8000). It starts on Dallas, TX and uses the same 600 × 400 renderer as the panel. Enter a US ZIP code or share a link such as `/?zip=02108`. The page refreshes every five minutes while visible. The weather and AQI feeds use their existing caches.
+
+**Use my location** asks the browser for permission. On success, the page shows a filled location icon and the label **Located**. If location is denied, unavailable, or times out, the page returns to live Dallas weather with the hollow **Default location** icon. A manually selected ZIP uses the hollow icon and the label **ZIP location**.
+
+The browser rounds coordinates to two decimal places before sending them in a request body. The dashboard uses those coordinates and the device time zone, labels the forecast **Near you**, and keeps the coordinates out of share links. Open-Meteo receives the approximate coordinates to fetch weather and AQI. The browser app uses the shipped configuration and a separate, bounded cache. See the [web app guide](docs/browser-dashboard.md) for how to run it behind HTTPS and trace a request.
+
 ## Try a preview
 
 Use Python 3.11 or newer. From the repo root, install the Python dependency and render the Dallas dashboard. The preview uses live feeds and needs no panel.
