@@ -25,18 +25,12 @@ button, a, summary { touch-action: manipulation; }
 :focus-visible { outline: 3px solid #397653; outline-offset: 3px; }
 
 .masthead {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
   padding: 22px 0 14px;
-  color: var(--muted);
   border-bottom: 1px solid var(--rule);
 }
 .brand { margin: 0; font: 700 1.25rem Atkinson, sans-serif; }
 .brand a { text-decoration: none; }
-.display-options { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: .875rem; }
+.display-options { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; margin-inline-start: auto; }
 .display-options label { display: flex; flex-direction: column; gap: 3px; font-weight: 700; }
 .display-options select {
   min-height: 44px;
@@ -86,4 +80,5 @@ figure img { width: 100%; height: auto; }
 summary { width: fit-content; cursor: pointer; color: var(--accent); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0; }
 dd { margin: 0; }
-footer { display: flex; flex-wrap: wrap; gap: 8px 16px; border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 12px; font-size: .875rem; }
+footer { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 12px; font-size: .875rem; }
+.credits { display: flex; flex-wrap: wrap; gap: 8px 16px; }

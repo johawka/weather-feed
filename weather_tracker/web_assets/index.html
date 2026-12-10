@@ -11,18 +11,6 @@
   <main>
     <header class="masthead">
       <h1 class="brand"><a href="/">Weather Feed</a></h1>
-      <div class="display-options">
-        <label for="screen">Screen
-          <select id="screen">
-            <option value="spectra-6-3in6">3.6-inch Spectra 6</option>
-          </select>
-        </label>
-        <label for="layout">Layout
-          <select id="layout">
-            <option value="five-chart">Five-chart dashboard</option>
-          </select>
-        </label>
-      </div>
     </header>
 
     <div class="controls">
@@ -51,9 +39,23 @@
       <dl id="readings"></dl>
     </details>
     <footer>
-      <a href="https://open-meteo.com/">Open-Meteo</a>
-      <a href="https://atmosphere.copernicus.eu/">CAMS</a>
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      <div class="credits">
+        <a href="https://open-meteo.com/">Open-Meteo</a>
+        <a href="https://atmosphere.copernicus.eu/">CAMS</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      </div>
+      <div class="display-options">
+        <label for="screen">Screen
+          <select id="screen">
+            <option value="spectra-6-3in6">3.6-inch Spectra 6</option>
+          </select>
+        </label>
+        <label for="layout">Layout
+          <select id="layout">
+            <option value="five-chart">Five-chart dashboard</option>
+          </select>
+        </label>
+      </div>
     </footer>
     <noscript>Enable JavaScript to load live weather and look up a location.</noscript>
   </main>
