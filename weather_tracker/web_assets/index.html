@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Feed</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1 class="brand"><a href="/">Weather Feed</a></h1>
+    </header>
+
+    <div class="controls">
+      <form id="zip-form">
+        <label for="zip">US ZIP code</label>
+        <div class="input-group">
+          <input id="zip" type="text" inputmode="numeric" autocomplete="postal-code"
+                 pattern="[0-9]{5}" maxlength="5" placeholder="75201" required>
+          <button type="submit">Look up</button>
+        </div>
+      </form>
+      <button id="locate" class="secondary" type="button">Use my location</button>
+    </div>
+
+    <div class="location-row">
+      <span id="location"><span id="location-icon" class="location-icon" aria-hidden="true"></span><span id="location-label">Dallas, TX</span></span>
+      <span id="location-source">Default location</span>
+    </div>
+    <figure>
+      <img id="dashboard" width="600" height="400" alt="" hidden>
+      <p id="placeholder">Loading the dashboard…</p>
+    </figure>
+    <p id="status" role="status"></p>
+    <details id="reading-details" hidden>
+      <summary>Read dashboard values</summary>
+      <dl id="readings"></dl>
+    </details>
+    <footer>
+      <div class="credits">
+        <a href="https://open-meteo.com/">Open-Meteo</a>
+        <a href="https://atmosphere.copernicus.eu/">CAMS</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      </div>
+      <div class="display-options">
+        <label for="screen">Screen
+          <select id="screen">
+            <option value="spectra-6-3in6">3.6-inch Spectra 6</option>
+          </select>
+        </label>
+        <label for="layout">Layout
+          <select id="layout">
+            <option value="five-chart">Five-chart dashboard</option>
+          </select>
+        </label>
+      </div>
+    </footer>
+    <noscript>Enable JavaScript to load live weather and look up a location.</noscript>
+  </main>
+</body>
+</html>
