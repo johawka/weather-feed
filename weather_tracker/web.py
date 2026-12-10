@@ -21,6 +21,9 @@ from weather_tracker.paths import ROOT
 from weather_tracker.sources import prepare_sources, read_config
 
 ASSETS = Path(__file__).with_name("web_assets")
+DEFAULT_SCREEN = "spectra-6-3in6"
+DEFAULT_LAYOUT = "five-chart"
+DISPLAY_RENDERERS = {(DEFAULT_SCREEN, DEFAULT_LAYOUT): render_dashboard}
 STATIC_ROUTES = {
     "/": (ASSETS / "index.html", "text/html; charset=utf-8"),
     "/dashboard.css": (ASSETS / "dashboard.css", "text/css; charset=utf-8"),
@@ -31,8 +34,8 @@ STATIC_ROUTES = {
 }
 
 
-def read_selection(environ):
-    """Accept Dallas, a five-digit ZIP, or approximate browser coordinates."""
+def read_request(environ):
+    """Read the selected renderer and location inputs from a bounded JSON body."""
     if environ.get("CONTENT_TYPE", "").split(";", 1)[0] != "application/json":
         raise ValueError("Send a JSON location request.")
     try:
@@ -44,6 +47,18 @@ def read_selection(environ):
         raise ValueError("Invalid location request.") from exc
     if not isinstance(payload, dict):
         raise ValueError("Invalid location request.")
+    screen = payload.pop("screen", DEFAULT_SCREEN)
+    layout = payload.pop("layout", DEFAULT_LAYOUT)
+    if not isinstance(screen, str) or not isinstance(layout, str):
+        raise ValueError("Invalid screen or layout.")
+    renderer = DISPLAY_RENDERERS.get((screen, layout))
+    if renderer is None:
+        raise ValueError("That screen and layout combination is unavailable.")
+    return renderer, read_location(payload)
+
+
+def read_location(payload):
+    """Accept Dallas, a five-digit ZIP, or approximate browser coordinates."""
     if not payload:
         return "default", None, {}
     if payload.keys() == {"zip"}:
@@ -110,7 +125,7 @@ def create_app(cache_dir):
         if method != "POST":
             return json_reply(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "Use POST."}, [("Allow", "POST")])
         try:
-            mode, zip_code, location = read_selection(environ)
+            renderer, (mode, zip_code, location) = read_request(environ)
         except ValueError as exc:
             return json_reply(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
 
@@ -133,7 +148,8 @@ def create_app(cache_dir):
             )
         model = build_dashboard(settings, data, stale, air_stale=air_stale)
         frame = BytesIO()
-        render_dashboard(model).save(frame, format="PNG")
+        image = renderer(model)
+        image.save(frame, format="PNG")
         return json_reply(HTTPStatus.OK, {
             "location": model["location"],
             "mode": mode,
@@ -142,6 +158,8 @@ def create_app(cache_dir):
             "sources": model["sources"],
             "readings": [{key: chart[key] for key in ("label", "current", "summary")}
                          for chart in model["charts"].values()],
+            "width": image.width,
+            "height": image.height,
             "image": base64.b64encode(frame.getvalue()).decode("ascii"),
         })
 

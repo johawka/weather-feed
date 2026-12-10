@@ -10,6 +10,10 @@ The web app runs on standard Python and Pillow, with no Raspberry Pi or SPI depe
 
 The response is marked `Cache-Control: no-store`. The server reuses its weather and AQI file caches across requests, using a fixed number of slots and reserving one slot for Dallas. The preview cache is removed on exit. The browser keeps its location selection in page memory. Only a manually selected ZIP appears in a share link.
 
+## Add a screen or layout
+
+The browser sends the Screen and Layout values with the selected location. The first pair is the 3.6-inch Spectra 6 screen and the five-chart dashboard. To add a preview, register the supported screen and layout pair in `DISPLAY_RENDERERS` and add the matching options to [the browser controls](../weather_tracker/web_assets/index.html). A renderer takes the shared dashboard model and returns a Pillow image. The server rejects unsupported pairs before contacting the weather feeds.
+
 ## Host it
 
 Instantiate `weather_tracker.web.create_app(cache_directory)` once per worker and pass the returned WSGI application to your server. Give each worker a private writable cache directory. Terminate TLS at your host or reverse proxy and apply request rate limits there before making the demo public. Keep request-body logging disabled, since location requests include approximate coordinates. Consult the [Open-Meteo API terms](https://open-meteo.com/en/terms) for attribution and usage limits.

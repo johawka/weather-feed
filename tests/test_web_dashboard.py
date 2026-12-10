@@ -73,11 +73,12 @@ class BrowserDashboardTests(unittest.TestCase):
         return {"fetched_at": updated, "hourly": [{"time": stamp, "aqi": 24} for stamp in stamps]}
 
     def test_default_uses_live_feeds_and_panel_dimensions(self):
-        data = self.model({})
+        data = self.model({"screen": "spectra-6-3in6", "layout": "five-chart"})
         self.assertEqual(("Dallas, TX", "default"), (data["location"], data["mode"]))
         self.assertEqual("fresh", data["sources"]["weather"]["status"])
         self.assertEqual("fresh", data["sources"]["air_quality"]["status"])
         self.assertEqual(5, len(data["readings"]))
+        self.assertEqual((600, 400), (data["width"], data["height"]))
         with Image.open(BytesIO(base64.b64decode(data["image"]))) as frame:
             self.assertEqual((600, 400), frame.size)
         self.model({})
@@ -95,6 +96,7 @@ class BrowserDashboardTests(unittest.TestCase):
 
     def test_invalid_inputs_do_not_call_weather_feeds(self):
         for bad in (b"[]", b"{" * 1025, b'{"zip":2108}', b'{"zip":"123456"}',
+                    b'{"screen":"unknown"}', b'{"layout":"unknown"}', b'{"screen":[]}',
                     b'{"latitude":true,"longitude":0,"timezone":"UTC"}',
                     b'{"latitude":0,"longitude":181,"timezone":"UTC"}',
                     b'{"latitude":0,"longitude":0,"timezone":"../etc/passwd"}'):

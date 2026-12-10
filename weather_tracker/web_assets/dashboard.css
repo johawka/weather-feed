@@ -20,22 +20,34 @@
 body { margin: 0; }
 main { max-width: 768px; margin: auto; padding: 0 clamp(16px, 5vw, 48px) 32px; }
 a { color: var(--accent); text-underline-offset: 3px; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button, a, summary { touch-action: manipulation; }
 :focus-visible { outline: 3px solid #397653; outline-offset: 3px; }
 
 .masthead {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   padding: 22px 0 14px;
   color: var(--muted);
   border-bottom: 1px solid var(--rule);
 }
-.brand { font: 700 1.25rem Atkinson, sans-serif; text-decoration: none; }
-h1 { font: 700 clamp(1.8rem, 5vw, 3rem)/1.1 Atkinson, sans-serif; margin: 28px 0 18px; }
-.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.brand { margin: 0; font: 700 1.25rem Atkinson, sans-serif; }
+.brand a { text-decoration: none; }
+.display-options { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: .875rem; }
+.display-options label { display: flex; flex-direction: column; gap: 3px; font-weight: 700; }
+.display-options select {
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  color: #202623;
+  font-weight: 400;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 20px; }
 .controls label { display: block; font-weight: 700; margin-bottom: 4px; }
 .input-group { display: flex; }
 input, button { min-height: 44px; border: 1px solid var(--accent); }
@@ -66,7 +78,8 @@ button:disabled { cursor: wait; opacity: .65; }
   border-radius: 50%;
 }
 .location-icon.located::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-figure { display: grid; place-items: center; margin: 0; aspect-ratio: 3/2; background: var(--paper); border: 1px solid var(--rule); }
+figure { display: grid; place-items: center; margin: 0; background: var(--paper); border: 1px solid var(--rule); }
+figure:has(img[hidden]) { aspect-ratio: 3/2; }
 figure img { width: 100%; height: auto; }
 #placeholder, #status { color: var(--muted); }
 #status { font-size: .875rem; margin: 10px 0; }

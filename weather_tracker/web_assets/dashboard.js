@@ -3,6 +3,8 @@ const locateButton = document.querySelector('#locate');
 const status = document.querySelector('#status');
 const frame = document.querySelector('#dashboard');
 const placeholder = document.querySelector('#placeholder');
+const screenPicker = document.querySelector('#screen');
+const layoutPicker = document.querySelector('#layout');
 const zipPattern = /^[0-9]{5}$/;
 let selection = {};
 let revision = 0;
@@ -24,7 +26,9 @@ function showDashboard(data, notice) {
     located: 'Located',
   }[data.mode];
   document.querySelector('#location-icon').classList.toggle('located', data.mode === 'located');
-  frame.alt = `Spectra 6 weather charts for ${data.location}. Text readings follow.`;
+  frame.alt = `Weather charts for ${data.location}. Text readings follow.`;
+  frame.width = data.width;
+  frame.height = data.height;
   frame.src = `data:image/png;base64,${data.image}`;
   frame.hidden = false;
   placeholder.hidden = true;
@@ -55,7 +59,8 @@ async function loadDashboard(candidate, id, { notice = '', updateURL = false, fa
   try {
     const response = await fetch('/api/dashboard', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(candidate), signal: controller.signal,
+      body: JSON.stringify({ ...candidate, screen: screenPicker.value, layout: layoutPicker.value }),
+      signal: controller.signal,
     });
     const data = await response.json();
     if (id !== revision) return;
@@ -124,6 +129,12 @@ document.querySelector('#zip-form').addEventListener('submit', event => {
   if (!zipField.reportValidity()) return;
   loadDashboard({ zip: zipField.value }, startUpdate('Looking up ZIP…'), { updateURL: true });
 });
+
+for (const picker of [screenPicker, layoutPicker]) {
+  picker.addEventListener('change', () => {
+    loadDashboard(selection, startUpdate('Updating the display…'));
+  });
+}
 
 const initialZIP = new URL(window.location.href).searchParams.get('zip');
 if (zipPattern.test(initialZIP ?? '')) {

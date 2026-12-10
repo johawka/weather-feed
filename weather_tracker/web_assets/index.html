@@ -10,11 +10,21 @@
 <body>
   <main>
     <header class="masthead">
-      <a class="brand" href="/">Weather Feed</a>
-      <span>3.6-inch Spectra 6</span>
+      <h1 class="brand"><a href="/">Weather Feed</a></h1>
+      <div class="display-options">
+        <label for="screen">Screen
+          <select id="screen">
+            <option value="spectra-6-3in6">3.6-inch Spectra 6</option>
+          </select>
+        </label>
+        <label for="layout">Layout
+          <select id="layout">
+            <option value="five-chart">Five-chart dashboard</option>
+          </select>
+        </label>
+      </div>
     </header>
 
-    <h1>Live weather dashboard</h1>
     <div class="controls">
       <form id="zip-form">
         <label for="zip">US ZIP code</label>
