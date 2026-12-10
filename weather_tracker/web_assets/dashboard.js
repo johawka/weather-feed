@@ -52,7 +52,9 @@ function showDashboard(data, notice) {
   status.textContent = [notice, `As of ${time}`, ...feedStatus].filter(Boolean).join(' · ');
 }
 
-async function loadDashboard(candidate, id, { notice = '', updateURL = false, fallback = false } = {}) {
+async function loadDashboard(candidate, id, {
+  notice = '', updateURL = false, showDallasOnError = false, rememberSelection = true,
+} = {}) {
   const controller = new AbortController();
   request = controller;
   const timeout = setTimeout(() => controller.abort(), 50_000);
@@ -66,7 +68,7 @@ async function loadDashboard(candidate, id, { notice = '', updateURL = false, fa
     if (id !== revision) return;
     if (!response.ok) throw new Error(data.error || 'Weather is temporarily unavailable.');
     showDashboard(data, notice);
-    selection = candidate;
+    if (rememberSelection) selection = candidate;
     if (updateURL) {
       const url = new URL(window.location.href);
       if (candidate.zip) url.searchParams.set('zip', candidate.zip);
@@ -76,8 +78,10 @@ async function loadDashboard(candidate, id, { notice = '', updateURL = false, fa
     }
   } catch (error) {
     if (id !== revision) return;
-    if (fallback) {
-      return await loadDashboard({}, id, { notice: 'ZIP lookup failed. Showing Dallas.', updateURL: true });
+    if (showDallasOnError) {
+      return await loadDashboard({}, id, {
+        notice: 'ZIP lookup failed. Showing Dallas.', rememberSelection: false,
+      });
     }
     const unavailable = !frame.hidden ? ' The previous dashboard is still shown.' : '';
     const reason = error.name === 'AbortError' ? 'Weather request timed out.' :
@@ -139,7 +143,8 @@ for (const picker of [screenPicker, layoutPicker]) {
 const initialZIP = new URL(window.location.href).searchParams.get('zip');
 if (zipPattern.test(initialZIP ?? '')) {
   zipField.value = initialZIP;
-  loadDashboard({ zip: initialZIP }, startUpdate('Looking up ZIP…'), { fallback: true });
+  selection = { zip: initialZIP };
+  loadDashboard(selection, startUpdate('Looking up ZIP…'), { showDallasOnError: true });
 } else {
   loadDashboard({}, startUpdate('Loading Dallas weather…'), {
     notice: initialZIP === null ? '' : 'Invalid ZIP link. Showing Dallas.',
